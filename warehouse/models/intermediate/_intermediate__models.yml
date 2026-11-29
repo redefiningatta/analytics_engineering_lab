@@ -1,0 +1,74 @@
+
+version: 2
+
+models:
+  - name: int_sales_order_items
+    description: >
+      Enriched order-item dataset combining order, product and transaction
+      details. Contains one record per order item, with calculated sales,
+      cost of goods sold, gross profit and gross margin.
+
+    columns:
+      - name: order_item_id
+        description: Unique identifier for each order line.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: Identifier of the order containing the order item.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: product_id
+        description: Identifier of the product purchased.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+
+      - name: quantity
+        description: Number of units purchased on the order line.
+        data_tests:
+          - not_null
+
+      - name: unit_selling_price
+        description: Actual selling price per unit before discount.
+        data_tests:
+          - not_null
+
+      - name: discount_amount
+        description: Total discount applied to the order line.
+        data_tests:
+          - not_null
+
+      - name: gross_line_sales
+        description: Sales value before discounts.
+        data_tests:
+          - not_null
+
+      - name: net_line_sales
+        description: Sales value after discounts.
+        data_tests:
+          - not_null
+
+      - name: cost_of_goods_sold
+        description: Estimated product cost for the quantity sold.
+        data_tests:
+          - not_null
+
+      - name: gross_profit
+        description: Net line sales less cost of goods sold.
+        data_tests:
+          - not_null
+
+      - name: gross_margin_pct
+        description: Gross profit expressed as a percentage of net line sales.
+        data_tests:
+          - not_null

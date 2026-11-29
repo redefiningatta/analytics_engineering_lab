@@ -1,0 +1,64 @@
+name: 'analytics_lab'
+version: '1.0.0'
+config-version: 2
+
+profile: 'analytics_lab'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+
+models:
+  analytics_lab:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  analytics_lab:
+    consumer_tech:
+      raw_products:
+        +column_types:
+          product_id: varchar
+          product_name: varchar
+          category: varchar
+          brand: varchar
+          unit_cost: decimal(10,2)
+          retail_price: decimal(10,2)
+
+      raw_customers:
+        +column_types:
+          customer_id: varchar
+          signup_date: date 
+          country: varchar
+          region: varchar
+          acquisition_channel: varchar
+          customer_segment: varchar
+
+      raw_orders:
+        +column_types:
+          order_id: varchar
+          customer_id: varchar
+          order_date: date
+          sales_channel: varchar
+          order_status: varchar
+
+      raw_order_items:
+        +column_types:
+          order_item_id: varchar
+          order_id: varchar
+          product_id: varchar
+          quantity: integer
+          unit_selling_price: decimal(10,2)
+          discount_amount: decimal(10,2)
