@@ -1,0 +1,122 @@
+version: 2
+
+models:
+  - name: stg_products
+    description: Standardised product records for the fictional NovaHome Analytics retail dataset.
+
+    columns:
+      - name: product_id
+        description: "Unique identifier for each product."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        description: "Name of the product."
+        data_tests:
+          - not_null
+
+      - name: unit_cost
+        description: "Cost per unit of the product."
+        data_tests:
+          - not_null
+
+      - name: retail_price
+        description: "Retail price of the product."
+        data_tests:
+          - not_null
+
+  - name: stg_customers
+    description: Standardised customer records for the NovaHome Analytics retail dataset.
+
+    columns:
+      - name: customer_id
+        description: Unique identifier for each customer.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: signup_date
+        description: Date the customer registered.
+        data_tests:
+          - not_null
+
+      - name: country
+        description: Country associated with the customer.
+        data_tests:
+          - not_null
+
+  - name: stg_orders
+    description: Standardised order records for the NovaHome Analytics retail dataset.
+
+    columns:
+      - name: order_id
+        description: Unique identifier for each order.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: Unique identifier for the customer who placed the order.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+      - name: order_date
+        description: Date the order was placed.
+        data_tests:
+          - not_null
+
+      - name: sales_channel
+        description: Channel through which the order was placed (e.g., online, in-store).
+        data_tests:
+          - not_null
+
+      - name: order_status
+        description: Current status of the order (e.g., completed, cancelled, returned).
+        data_tests:
+          - accepted_values:
+              arguments: 
+                values: ['completed', 'cancelled', 'returned']
+          - not_null
+
+  - name: stg_order_items
+    description: Standardised order item records for the NovaHome Analytics retail dataset.
+
+    columns:
+      - name: order_item_id
+        description: Unique identifier for each order item.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: Unique identifier for the order associated with the item.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: product_id
+        description: Unique identifier for the product associated with the order item.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_products')
+                field: product_id
+
+      - name: quantity
+        description: Quantity of the product ordered.
+        data_tests:
+          - not_null
+
+      - name: unit_selling_price
+        description: Selling price per unit of the product.
+        data_tests:
+          - not_null

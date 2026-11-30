@@ -1,0 +1,11 @@
+customer_id,signup_date,country,region,acquisition_channel,customer_segment
+C001,2025-01-12,UK,North,Organic Search,New
+C002,2025-01-18,UK,South,Paid Search,Returning
+C003,2025-02-03,UK,Midlands,Social Media,New
+C004,2025-02-14,UK,North,Referral,Returning
+C005,2025-03-01,UK,Scotland,Organic Search,New
+C006,2025-03-15,UK,South,Email,Returning
+C007,2025-04-09,UK,Wales,Paid Search,New
+C008,2025-04-21,UK,Midlands,Social Media,Returning
+C009,2025-05-06,UK,North,Email,New
+C010,2025-05-19,UK,South,Referral,Returning
